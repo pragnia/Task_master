@@ -6,7 +6,7 @@ A comprehensive, production-ready Task Tracking & Team Collaboration Backend Sys
 
 - **User Authentication & Authorization**
   - JWT-based authentication with refresh tokens
-  - Role-based access control (ADMIN, MANAGER, MEMBER)
+  - Role based access control (ADMIN, MANAGER, MEMBER)
   - Secure password hashing with BCrypt
 
 - **Team Management**
@@ -327,3 +327,8 @@ Task Management Team
 - Spring Boot Framework
 - PostgreSQL Community
 - OpenAI for AI integration capabilities
+
+
+## Submission
+Project submitted for review.
+
