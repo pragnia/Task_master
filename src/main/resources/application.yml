@@ -1,0 +1,70 @@
+spring:
+  application:
+    name: task-management-system
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        use_sql_comments: true
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/task_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  sql:
+    init:
+      mode: always
+      platform: postgres
+
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: UTC
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+logging:
+  level:
+    root: INFO
+    com.taskmanager: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %logger{36} - %msg%n"
+
+jwt:
+  secret: your-secret-key-change-this-in-production-environment-at-least-256-bits-long
+  expiration: 3600000
+  refresh-expiration: 604800000
+
+app:
+  name: Task Management System
+  version: 1.0.0
+  ai:
+    enabled: false
+    provider: openai
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    use-root-path: true
+  api-docs:
+    path: /v3/api-docs
